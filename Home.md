@@ -22,13 +22,13 @@ Kijk nu naar het ip adres van 1 van de apparaten waarmee de router verbonden is,
 
 De commando show cdp neighbors kan ook gebruikt worden als vervanger voor show lldp neighbors
 De commando show cdp entry * kan gebruikt worden om de op adressen te zien van de routers waarmee je moet verbinden
----------------------------------------------------------------------------------------------------------------------------------------------------------
+
 om een ip range te excluten zo dat het niet word gegeven aan apparaten gebruik je de volgende commando.
 
 Switch(config)#ip dhcp excluded-address 192.168.20.1 192.168.20.100
 
 Je moet de range starten bij x.1 anders werkt het niet
--------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Router> enable
 Router# configure terminal
 Router(config)# lldp run
@@ -47,7 +47,7 @@ Voer dit commando uit op verschillende routers en switches in je netwerk om te v
 Controleer gedetailleerde informatie:
 
 Gebruik het commando show lldp neighbors detail voor meer gedetailleerde informatie over elk gedetecteerd apparaat
----------------------------------------------------------------------------------------------------------------------------------------------------------
+
 How to configure MLS for vlans
 
 en
@@ -58,25 +58,25 @@ interface vlan (vlan nummer)
 ip address (ip adress) (subnetmask)
 exit
 (doe dit voor alle vlans die je moet aan maken)
-----------------------------------------------------
+
 VTP configuratie
 
 vtp domain (naam die je aan het domein wilt geven)
 vtp mode server (De MLS (mulity layer switch) word als server in gesteld, de normalen switches worden als client ingesteld)
-------------------------------------------------------------------------------------------------------------------------------------
+
 DHCP configuratie
 
 ip dhcp pool (naam van de dhcp, als je de dhcp aan maakt voor een vlan geeft het gewoon de naam van de vlan voor handigheid)
 network (ip adress) (dus als jouw ip adres 192.168.10.0/24 is dan word de commando network 192.168.10.0 255.255.255.0)
 default-router (ip adres van de vlan) (dus als je bij de vlan het ip adres 192.168.10.1 hebt gegeven dan word de commando: default-router 192.168.10.1)
----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 interfaces in trunk zetten
 
 De interfaces moeten in trunk gezet worden zodat meerdere ip adressen over de interfaces kunnen gaan dit doe je met de volgende commando
 
 Router(config#)interface range Gigabitethernet1/0/1 - Gigabitethernet1/0/4 (Gigabitethernet is een voorbeeld je kan een grotere range aan geven)
 Switch(config-if-range)# switchport mode trunk
--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 Switch configuratie
 
 Om dit alles nu uit te delen op de switch doe je het volgende 
@@ -89,7 +89,7 @@ interface range fastethernet0/2 - fastethernet0/4
 Switch(config-if-range)# switchport mode acces
 Switch(config-if-range)# switchport access vlan 10(vlan 10 is een voorbeeld, zet het juiste vlan nummer neer)
 Switch(config-if-range)# no shutdown (no shutdown hoef je alleen uittevoeren als de kabel status down is, dit kan je zien aan de rode puntjes op de kabels. De no shutdown commando verandered de status van de kabel van down naar up)
----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 PC configuratie
 
 Ga naar de pc en zet het ip naar DHCP.
@@ -101,7 +101,7 @@ check dat alle kabels die op access moeten zijn op access zijn
 check de dhcp configuratie
 check de vtp configuratie
 zet ip routing aan indien nodig. Dit doe je met de commando: ip routing
-----------------------------------------------------------------------------------------------------------------------
+
 Dit is een voorbeeld voor de configuratie op de MLS
 
 !
@@ -247,7 +247,7 @@ interface Vlan50
  mac-address 0009.7c09.8805
  ip address 192.168.50.1 255.255.255.0
 !
---------------------------------------------------------------------------------------------------------------------------------------
+
 Dit is een voorbeeld van de configuratie op de switch
 
 !
@@ -384,6 +384,6 @@ line vty 5 15
 !
 !
 end
-------------------------------------------------------------------------------------------------------------
+
 
 
